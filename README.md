@@ -7,6 +7,7 @@ The source for my personal portfolio. I'm a software and cloud engineer in Readi
 A single, dependency-free static page: a big name up top and the work shown as large tiles, with violet as the one bold colour.
 
 - **Projects:** VoQuota (with an animated walkthrough of the quote, invoice and card payment flow, built in HTML and played like a video), a serverless Job Application Tracker on AWS (with Cognito sign-in and AI job-ad auto-fill on Bedrock), Patchwick, and a Google Cloud migration from my Virgin Media O2 placement
+- **Live previews:** the Job Application Tracker and Patchwick cards each hold a small browser window you can click into and use. The tracker runs its real frontend on example data (`demos/job-tracker/`), and Patchwick shows the live site in its sample-data preview mode, so it always matches the current version
 - **Experience:** placement and degree
 - **Skills** and **Contact**
 
@@ -18,13 +19,15 @@ It works down to phone width, and respects reduced-motion settings (the walkthro
 index.html                   the page
 assets/styles.css            all styling (colour tokens at the top)
 assets/main.js               VoQuota walkthrough player, scroll reveals, copy-email button
+assets/preview.js            live previews inside the project cards (lazy loading, scaling, no page jumps)
 assets/favicon-32.png        site icon (browser tab)
 assets/favicon-192.png       larger site icon (search results, Android)
-assets/job-tracker.webp      Job Application Tracker screenshot
-assets/patchwick.webp        Patchwick client workspace screenshot
-assets/*-phone.webp          phone-sized versions of both screenshots, used on small screens
 assets/apple-touch-icon.png  icon for iPhone home screens
+demos/job-tracker/           copy of the Job Application Tracker frontend; demo.js stands in for
+                             the API with example data, so there's no sign-in and nothing is saved
 ```
+
+To refresh the tracker demo after changing the real app, copy `index.html`, `app.js`, `auth.js` and `styles.css` from its `frontend/` folder, then in `index.html` swap `config.js` for `demo.js` and keep the demo note.
 
 ## Running locally
 
