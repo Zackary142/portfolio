@@ -245,56 +245,76 @@
       </div>
     </article>
 
-    <div class="grid">
-      <article class="work">
-        <div class="tile t-neutral">
-          <div class="shot-frame dark" style="background:#18181B">
-            <div class="mini-bar"><i></i><i></i><i></i></div>
-            <picture><source media="(max-width:520px)" srcset="assets/job-tracker-phone.webp" width="780" height="1328"><img src="assets/job-tracker.webp" width="1200" height="744" alt="The Job Application Tracker after pasting a job link: auto-fill has filled in the company, role, salary, location and work mode, ready to check and save." loading="lazy"></picture>
+    <!-- Job Application Tracker: the real frontend with example data -->
+    <article class="work">
+      <div class="tile t-neutral tile-preview">
+        <div class="preview" data-src="demos/job-tracker/" data-title="Job Application Tracker demo with example data">
+          <div class="preview-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="preview-url"></span><a class="preview-open" href="demos/job-tracker/" target="_blank" rel="noopener">Open</a></div>
+          <div class="preview-screen">
+            <button type="button" class="preview-cover"><span>Click to try it here</span></button>
           </div>
-                  </div>
-        <div class="cap">
-          <h3>Job Application Tracker</h3>
-          <span class="meta">Solo project · Live</span>
         </div>
-        <div class="more">
-          <p>A serverless app on AWS with sign-in, built and deployed entirely as code. I built it to keep track of my own job applications: paste in a job ad, or just its link, and Claude on Amazon Bedrock fills in the form for you (salary, experience needed, closing date, location and more), ready to check before saving. The part I cared about most was how it's built and shipped. The infrastructure is all Terraform, every change goes through a CI/CD pipeline, and there are no AWS keys stored anywhere.</p>
-          <details>
-            <summary>How it's built</summary>
-            <ul class="points">
-              <li>A FastAPI app on one arm64 Lambda behind API Gateway, with DynamoDB for storage, so it costs pennies a month and nothing while idle</li>
-              <li>Sign-in through Cognito, with API Gateway checking the token before any code runs, and every record keyed by the user id from that verified token</li>
-              <li>The frontend sits in a private S3 bucket served through CloudFront, and the bucket is never public</li>
-              <li>Terraform split into two stacks, with remote state in a versioned S3 bucket and native locking</li>
-              <li>GitHub Actions signs in to AWS with OIDC, plans on every pull request, then applies, deploys and smoke tests on merge, including a check that the API rejects requests without a token</li>
-              <li>AI auto-fill using Claude Haiku 4.5 on Bedrock through an EU inference profile, so the data stays in the EU. Structured outputs mean the answer always matches a pydantic schema, and it costs roughly 0.5p per ad</li>
-              <li>Links are fetched by the Lambda itself, only from public addresses (checked again after redirects), with size limits, so it can't be used to reach anything internal</li>
-              <li>Auto-fill is limited to a Cognito group I manage, enforced by the API rather than just hidden in the UI, so a stranger signing up can't run up my Bedrock bill</li>
-              <li>Least-privilege IAM throughout, with unit tests run against a mocked DynamoDB and a faked Bedrock</li>
-            </ul>
-          </details>
-          <p class="stack">Python · FastAPI · AWS Lambda · DynamoDB · Cognito · Amazon Bedrock · CloudFront · Terraform · GitHub Actions</p>
-          <p class="go"><a href="https://dbnlo8ssgi74t.cloudfront.net" target="_blank" rel="noopener">Try it live</a><a href="https://github.com/Zackary142/job-application-tracker" target="_blank" rel="noopener">View on GitHub</a></p>
-        </div>
-      </article>
+        <p class="preview-note">The real app running on example data. Try Auto-fill, edit a row or tick a follow-up. Nothing is saved.</p>
+      </div>
+      <div class="cap">
+        <h3>Job Application Tracker</h3>
+        <span class="meta">Solo project · Live</span>
+      </div>
+      <div class="more">
+        <p>A serverless app on AWS with sign-in, built and deployed entirely as code. I built it to keep track of my own job applications: paste in a job ad, or just its link, and Claude on Amazon Bedrock fills in the form for you (salary, bonus, experience needed, closing date, location, skills and more), ready to check before saving. Applications still on "Applied" after two weeks are highlighted until you tick that you've followed up, outstanding deadlines stand out, and everything shows as cards you can sort by any field. The part I cared about most was how it's built and shipped. The infrastructure is all Terraform, every change goes through a CI/CD pipeline, and there are no AWS keys stored anywhere.</p>
+        <details>
+          <summary>How it's built</summary>
+          <ul class="points">
+            <li>A FastAPI app on one arm64 Lambda behind API Gateway, with DynamoDB for storage, so it costs pennies a month and nothing while idle</li>
+            <li>Sign-in through Cognito, with API Gateway checking the token before any code runs, and every record keyed by the user id from that verified token</li>
+            <li>The frontend sits in a private S3 bucket served through CloudFront, and the bucket is never public</li>
+            <li>Terraform split into two stacks, with remote state in a versioned S3 bucket and native locking</li>
+            <li>GitHub Actions signs in to AWS with OIDC, plans on every pull request, then applies, deploys and smoke tests on merge, including a check that the API rejects requests without a token</li>
+            <li>AI auto-fill using Claude Haiku 4.5 on Bedrock through an EU inference profile, so the data stays in the EU. Structured outputs mean the answer always matches a pydantic schema, and it costs roughly 0.5p per ad</li>
+            <li>Links are fetched by the Lambda itself, only from public addresses (checked again after redirects), with size limits, so it can't be used to reach anything internal</li>
+            <li>Auto-fill is limited to a Cognito group I manage, enforced by the API rather than just hidden in the UI, so a stranger signing up can't run up my Bedrock bill</li>
+            <li>Least-privilege IAM throughout, with unit tests run against a mocked DynamoDB and a faked Bedrock</li>
+          </ul>
+        </details>
+        <p class="stack">Python · FastAPI · AWS Lambda · DynamoDB · Cognito · Amazon Bedrock · CloudFront · Terraform · GitHub Actions</p>
+        <p class="go"><a href="https://dbnlo8ssgi74t.cloudfront.net" target="_blank" rel="noopener">Try it live</a><a href="https://github.com/Zackary142/job-application-tracker" target="_blank" rel="noopener">View on GitHub</a></p>
+      </div>
+    </article>
 
-      <article class="work">
-        <div class="tile t-pine">
-          <div class="shot-frame dark">
-            <div class="mini-bar"><i></i><i></i><i></i></div>
-            <picture><source media="(max-width:520px)" srcset="assets/patchwick-phone.webp" width="780" height="1328"><img src="assets/patchwick.webp" width="1200" height="743" alt="A Patchwick client workspace showing an example project, Online booking for Northgate Dental, at stage 2 of 4 with its latest update." loading="lazy"></picture>
+    <!-- Patchwick: the live site, in its preview mode with sample data -->
+    <article class="work">
+      <div class="tile t-neutral tile-preview">
+        <div class="preview" data-src="https://zackary142.github.io/SEAgency/" data-title="Patchwick, live preview with sample data">
+          <div class="preview-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="preview-url"></span><a class="preview-open" href="https://zackary142.github.io/SEAgency/" target="_blank" rel="noopener">Open</a></div>
+          <div class="preview-tabs" role="group" aria-label="Patchwick page to show">
+            <button type="button" aria-pressed="true" data-src="https://zackary142.github.io/SEAgency/">Website</button>
+            <button type="button" aria-pressed="false" data-src="https://zackary142.github.io/SEAgency/dashboard.html?preview=customer">Client workspace</button>
+            <button type="button" aria-pressed="false" data-src="https://zackary142.github.io/SEAgency/chat.html?preview=customer">Project chat</button>
+            <button type="button" aria-pressed="false" data-src="https://zackary142.github.io/SEAgency/dashboard.html?preview=admin">Admin</button>
+          </div>
+          <div class="preview-screen">
+            <button type="button" class="preview-cover"><span>Click to try it here</span></button>
           </div>
         </div>
-        <div class="cap">
-          <h3>Patchwick</h3>
-          <span class="meta">Founder · In development</span>
-        </div>
-        <div class="more">
-          <p>Software studio site and client workspace, and the home-to-be of my freelance studio. Clients sign in to a workspace where each project lives in its own private repository, so they can follow every change from scoping to launch.</p>
-          <p class="go"><a href="https://zackary142.github.io/SEAgency/" target="_blank" rel="noopener">View Patchwick</a></p>
-        </div>
-      </article>
-    </div>
+        <p class="preview-note">The current Patchwick site, still being built. The workspace pages run on made-up example accounts and projects.</p>
+      </div>
+      <div class="cap">
+        <h3>Patchwick: a software studio and its client workspace</h3>
+        <span class="meta">Founder · In development</span>
+      </div>
+      <div class="more">
+        <p>The site and client workspace for my software studio. A business asks for a project, we agree it on a free call, and once it starts they sign in to a workspace where they can follow it as it happens: which stage it's at, what's next, and a plain-English summary of every change the engineers push. Each project gets its own private repository, its own chat with the engineers working on it, and a staging link to try the work before it goes live.</p>
+        <ul class="points">
+          <li>Separate views for clients, engineers and the admin, from one sign-in</li>
+          <li>Engineers apply and are vetted and approved before they can join a project</li>
+          <li>Project chat between the client, its engineers and the admin</li>
+          <li>An admin finances page with income, the studio's cut, expenses and a monthly chart</li>
+          <li>Light and dark themes, a Studio section with live previews of our own products, and a privacy notice written for UK GDPR</li>
+        </ul>
+        <p class="stack">HTML · CSS · JavaScript · TypeScript · Fastify · Prisma · PostgreSQL · GitHub Apps</p>
+        <p class="go"><a href="https://zackary142.github.io/SEAgency/" target="_blank" rel="noopener">View Patchwick</a></p>
+      </div>
+    </article>
 
     <article class="work">
       <div class="tile t-neutral tile-wide">
@@ -377,5 +397,6 @@
 </footer>
 
 <script src="assets/main.js"></script>
+<script src="assets/preview.js"></script>
 </body>
 </html>

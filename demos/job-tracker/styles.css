@@ -1,0 +1,114 @@
+:root {
+  --highlight: #fff4d6; --highlight-edge: #e0a100;
+  --deadline: #fff59d; --deadline-edge: #f2c200;
+  --bg: #f7f7f8; --surface: #fff; --text: #1d1d1f; --muted: #6b6b70;
+  --border: #dcdce0; --accent: #2457d6; --danger: #c62828;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151517; --surface: #1f1f22; --text: #ececee; --muted: #9a9aa0; --border: #34343a; --accent: #6b93ff; --highlight: #3a3018; --highlight-edge: #d89a00; --deadline: #4d4513; --deadline-edge: #f2c200; }
+}
+* { box-sizing: border-box; }
+/* display:flex on labels etc beats the hidden attribute otherwise */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+header, main, .auth { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 32px; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.muted { color: var(--muted); }
+form {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px; margin: 24px 0;
+}
+.wide { grid-column: 1 / -1; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+input, select, textarea {
+  font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 6px; padding: 8px;
+}
+button {
+  font: inherit; cursor: pointer; border-radius: 6px; padding: 8px 14px;
+  border: 1px solid var(--accent); background: var(--accent); color: #fff;
+}
+button.secondary { background: transparent; color: var(--text); border-color: var(--border); }
+button.small { padding: 4px 10px; font-size: 0.8rem; }
+.actions { display: flex; gap: 8px; }
+.error { color: var(--danger); margin: 0; grid-column: 1 / -1; }
+a { color: var(--accent); }
+.status { text-transform: capitalize; font-weight: 500; }
+.status-offer { color: #2e7d32; }
+.status-interviewing, .status-assessment_centre { color: #b26a00; }
+.status-online_assessment { color: #1565c0; }
+.status-rejected, .status-withdrawn { color: var(--muted); }
+.title-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.account { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+.auth form { max-width: 380px; grid-template-columns: 1fr; }
+.auth h2 { margin: 0; font-size: 1.2rem; }
+.auth p { margin: 0; }
+button.link { background: none; border: none; color: var(--accent); padding: 0; text-align: left; }
+/* not called "autofill" or "ad-..." - adblockers hide anything that sounds like an ad */
+.job-import { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.job-import .actions { align-items: center; }
+button:disabled { opacity: 0.6; cursor: wait; }
+.closing-soon { color: var(--danger); font-weight: 500; }
+.job-import button { white-space: nowrap; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+label.checkbox { flex-direction: row; align-items: center; gap: 8px; color: var(--text); font-size: 0.9rem; }
+/* counts under the title */
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.stat {
+  display: flex; align-items: baseline; gap: 8px; padding: 8px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+}
+.stat strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.85rem; color: var(--muted); }
+.stat.chase { background: var(--highlight); border-color: var(--highlight-edge); }
+@media (prefers-color-scheme: dark) { .status-online_assessment { color: #7fb0ff; } }
+
+/* --- applications as cards. grid of them on desktop, one column on phones --- */
+table.cards, table.cards tbody { display: block; }
+table.cards tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+table.cards tr {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; align-content: start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+}
+table.cards td { padding: 0; font-size: 0.95rem; min-width: 0; overflow-wrap: anywhere; }
+td.blank { display: none; }
+td[data-label]::before {
+  content: attr(data-label); display: block;
+  font-size: 0.75rem; color: var(--muted); margin-bottom: 2px;
+}
+/* company + status on top, role under it, then the details 2 per row */
+.c-company { grid-row: 1; grid-column: 1; font-weight: 600; font-size: 1.05rem; }
+.c-status { grid-row: 1; grid-column: 2; text-align: right; font-size: 0.9rem; }
+.c-role { grid-row: 2; grid-column: 1 / -1; margin-top: -6px; color: var(--muted); }
+.c-location, td.deadline { grid-column: 1 / -1; }
+td.deadline { display: flex; align-items: center; gap: 6px; }
+td.deadline span { font-size: 0.85rem; color: var(--muted); }
+td.deadline input { flex: 1; min-width: 0; padding: 4px 6px; font-size: 0.85rem; }
+td.deadline button { padding: 2px 8px; }
+td.deadline.overdue input { color: var(--danger); font-weight: 600; }
+td.follow-up { align-self: center; }
+td.follow-up label { flex-direction: row; align-items: center; gap: 8px; }
+td.follow-up span { font-size: 0.85rem; color: var(--muted); }
+.c-actions { align-self: center; }
+.row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+.c-actions .row-actions button { padding: 6px 14px; font-size: 0.85rem; }
+/* 2 weeks no reply + not followed up */
+table.cards tr.needs-follow-up { background: var(--highlight); border-color: var(--highlight-edge); box-shadow: inset 4px 0 0 var(--highlight-edge); }
+/* outstanding deadline - proper yellow, louder than the follow up one */
+table.cards tr.has-deadline { background: var(--deadline); border-color: var(--deadline-edge); box-shadow: inset 4px 0 0 var(--deadline-edge); }
+/* rejected / withdrawn - greyed right out, buttons still usable */
+table.cards tr.closed { background: var(--bg); }
+tr.closed td:not(:last-child) { opacity: 0.5; }
+tr.closed td, tr.closed a { color: var(--muted); }
+.sort-picker { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.85rem; color: var(--muted); }
+.sort-picker select { width: auto; }
+.sort-picker button { white-space: nowrap; }
+@media (max-width: 600px) {
+  header, main { padding: 0 12px; }
+  table.cards tbody { grid-template-columns: 1fr; gap: 10px; }
+  .stat { padding: 6px 12px; }
+  .stat strong { font-size: 1.2rem; }
+}
